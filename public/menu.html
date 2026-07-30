@@ -161,9 +161,12 @@
   <!-- Main Menu Page Content -->
   <main>
     <section class="menu-page-header">
-      <div class="section-tag"><i class="fa-solid fa-utensils"></i> Artisanal Menu</div>
-      <h1 class="section-title">Freshly Baked Goods & Pastries</h1>
-      <p class="section-subtitle">Handcrafted daily with organic flours, rich cocoa, and natural wild yeast starters.</p>
+      <div class="menu-header-bg"></div>
+      <div class="menu-header-content">
+        <div class="section-tag"><i class="fa-solid fa-utensils"></i> Artisanal Menu</div>
+        <h1 class="section-title">Freshly Baked Goods & Pastries</h1>
+        <p class="section-subtitle">Handcrafted daily with organic flours, rich cocoa, and natural wild yeast starters.</p>
+      </div>
     </section>
 
     <!-- Filters & Search Bar -->
@@ -182,7 +185,7 @@
     </div>
 
     <!-- Product Grid (EXACTLY 3 ITEMS) -->
-    <section class="menu-grid" style="grid-template-columns: repeat(3, 1fr);">
+    <section class="menu-grid menu-grid-three">
       <!-- 1. Cheese Muffin -->
       <div class="food-card" data-category="MUFFINS">
         <div class="food-card-img-wrapper">
@@ -196,7 +199,7 @@
           </div>
           <div class="food-card-footer">
             <span class="food-card-price">₱35</span>
-            <button onclick="addToCart('muffin-1', 'Cheese Muffin', 35, 'muffins.jpg')" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;">
+            <button onclick="addToCart('muffin-1', 'Cheese Muffin', 35, 'muffins.jpg')" class="btn btn-primary btn-sm">
               <i class="fa-solid fa-cart-plus"></i> Add to Cart
             </button>
           </div>
@@ -216,7 +219,7 @@
           </div>
           <div class="food-card-footer">
             <span class="food-card-price">₱45</span>
-            <button onclick="addToCart('bread-1', 'Chocolate Banana Bread', 45, 'chocoloaf.jpg')" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;">
+            <button onclick="addToCart('bread-1', 'Chocolate Banana Bread', 45, 'chocoloaf.jpg')" class="btn btn-primary btn-sm">
               <i class="fa-solid fa-cart-plus"></i> Add to Cart
             </button>
           </div>
@@ -236,7 +239,7 @@
           </div>
           <div class="food-card-footer">
             <span class="food-card-price">₱40</span>
-            <button onclick="addToCart('cookie-1', 'Gourmet Gooey Cookie', 40, 'cookies.jpg')" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;">
+            <button onclick="addToCart('cookie-1', 'Gourmet Gooey Cookie', 40, 'cookies.jpg')" class="btn btn-primary btn-sm">
               <i class="fa-solid fa-cart-plus"></i> Add to Cart
             </button>
           </div>
@@ -278,6 +281,7 @@
     </div>
   </footer>
 
+  <script src="effects.js"></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>

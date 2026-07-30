@@ -1,4 +1,4 @@
-// Dough Re Mi - Complete Bakery Logic, Modular Cart, Separate Admin/Menu Pages, 3-Min Cancellation & 5-Second Pure Fade Background Slider
+// Dough Re Mi - Complete Bakery Logic, Modular Cart, Separate Admin/Menu Pages, 3-Min Cancellation
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
@@ -31,15 +31,6 @@ let isAudioPlaying = false;
 // 3 Minutes in Milliseconds for Order Cancellation Limit
 const CANCELLATION_LIMIT_MS = 3 * 60 * 1000;
 
-// Hero Background Images (Cheese Muffin, Chocolate Banana Cake, Chocolate Cookies)
-const heroBackgrounds = [
-  { img: 'muffins.jpg', title: 'Cheese Muffin', categoryIndex: 0 },
-  { img: 'chocoloaf.jpg', title: 'Chocolate Banana Bread', categoryIndex: 1 },
-  { img: 'cookies.jpg', title: 'Chocolate Cookies', categoryIndex: 2 }
-];
-let currentHeroBgIndex = 0;
-let activeLayer = 1;
-
 // White Showcase Data (Exactly 3 Items: Cheese Muffin, Chocolate Loaf, Gooey Cookie)
 const whiteShowcaseData = [
   { title: 'CHEESE MUFFIN', price: '₱35', img: 'muffins.jpg' },
@@ -59,13 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCart();
   renderWhiteShowcase();
   renderCustomerOrdersTracker();
-  setHeroBackground(0);
-
-  // Automatic Rotating Background Image Loop (Every 5 SECONDS)
-  setInterval(() => {
-    currentHeroBgIndex = (currentHeroBgIndex + 1) % heroBackgrounds.length;
-    setHeroBackground(currentHeroBgIndex);
-  }, 5000);
+  initBakeryAudio();
 
   // 1-Second Interval Loop for Live Cancellation Timers & Status Updates
   setInterval(() => {
@@ -75,42 +60,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, 1000);
 });
-
-// Dual-layer smooth fade opacity transition handler
-export function setHeroBackground(index) {
-  currentHeroBgIndex = index;
-
-  const layer1 = document.getElementById('hero-bg-layer-1');
-  const layer2 = document.getElementById('hero-bg-layer-2');
-
-  if (layer1 && layer2) {
-    const nextImg = heroBackgrounds[index].img;
-
-    if (activeLayer === 1) {
-      layer2.style.backgroundImage = `url('${nextImg}')`;
-      layer2.classList.add('active');
-      layer1.classList.remove('active');
-      activeLayer = 2;
-    } else {
-      layer1.style.backgroundImage = `url('${nextImg}')`;
-      layer1.classList.add('active');
-      layer2.classList.remove('active');
-      activeLayer = 1;
-    }
-  }
-
-  // Sync category chips active state
-  document.querySelectorAll('.hero-chip').forEach((chip, i) => {
-    if (i === index) {
-      chip.classList.add('active');
-    } else {
-      chip.classList.remove('active');
-    }
-  });
-
-  // Also sync white showcase section
-  setWhiteShowcaseItem(index);
-}
 
 // Realtime Firestore Listener
 function listenToFirestoreOrders() {
@@ -177,6 +126,8 @@ function saveOrdersToLocal() {
 // Navigation & Mobile Menu
 function initHeaderScroll() {
   const header = document.getElementById('header');
+  const whiteSection = document.getElementById('showcase');
+
   if (header) {
     window.addEventListener('scroll', () => {
       if (window.scrollY > 30) {
@@ -185,6 +136,16 @@ function initHeaderScroll() {
         header.classList.remove('scrolled');
       }
     });
+  }
+
+  if (header && whiteSection) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        header.classList.toggle('header-light', entry.isIntersecting);
+      },
+      { threshold: 0, rootMargin: '-72px 0px -30% 0px' }
+    );
+    observer.observe(whiteSection);
   }
 }
 
@@ -199,7 +160,7 @@ function initMobileMenu() {
 }
 
 // White Showcase Section Interactivity (3 Core Items)
-export function renderWhiteShowcase() {
+export function renderWhiteShowcase(animate = false) {
   const titleEl = document.getElementById('white-showcase-title');
   const priceEl = document.getElementById('white-showcase-price');
   const imgEl = document.getElementById('white-showcase-img');
@@ -209,8 +170,18 @@ export function renderWhiteShowcase() {
   const current = whiteShowcaseData[currentWhiteIndex];
   titleEl.textContent = current.title;
   priceEl.textContent = current.price;
-  imgEl.src = current.img;
-  imgEl.alt = current.title;
+
+  if (animate) {
+    imgEl.classList.add('switching');
+    setTimeout(() => {
+      imgEl.src = current.img;
+      imgEl.alt = current.title;
+      imgEl.classList.remove('switching');
+    }, 300);
+  } else {
+    imgEl.src = current.img;
+    imgEl.alt = current.title;
+  }
 
   document.querySelectorAll('.white-cat-item').forEach((item, idx) => {
     if (idx === currentWhiteIndex) {
@@ -230,33 +201,68 @@ export function renderWhiteShowcase() {
 }
 
 export function setWhiteShowcaseItem(index) {
-  if (index >= 0 && index < whiteShowcaseData.length) {
+  if (index >= 0 && index < whiteShowcaseData.length && index !== currentWhiteIndex) {
+    currentWhiteIndex = index;
+    renderWhiteShowcase(true);
+  } else if (index >= 0 && index < whiteShowcaseData.length) {
     currentWhiteIndex = index;
     renderWhiteShowcase();
-    setHeroBackground(index);
   }
 }
 
 export function nextWhiteShowcaseItem() {
   currentWhiteIndex = (currentWhiteIndex + 1) % whiteShowcaseData.length;
-  renderWhiteShowcase();
-  setHeroBackground(currentWhiteIndex);
+  renderWhiteShowcase(true);
 }
 
 export function prevWhiteShowcaseItem() {
   currentWhiteIndex = (currentWhiteIndex - 1 + whiteShowcaseData.length) % whiteShowcaseData.length;
-  renderWhiteShowcase();
-  setHeroBackground(currentWhiteIndex);
+  renderWhiteShowcase(true);
 }
 
-// Audio Player Simulator
+function getBakeryAudio() {
+  return document.getElementById('bakery-audio');
+}
+
+function setMusicButtonState(playing) {
+  const btn = document.getElementById('music-toggle-btn');
+  if (btn) btn.classList.toggle('playing', playing);
+}
+
+function initBakeryAudio() {
+  const audio = getBakeryAudio();
+  if (!audio) return;
+
+  audio.addEventListener('pause', () => {
+    isAudioPlaying = false;
+    setMusicButtonState(false);
+  });
+
+  audio.addEventListener('play', () => {
+    isAudioPlaying = true;
+    setMusicButtonState(true);
+  });
+}
+
 export function toggleAudio() {
-  isAudioPlaying = !isAudioPlaying;
-  const audioText = document.getElementById('audio-widget-text');
-  if (audioText) {
-    audioText.textContent = isAudioPlaying ? '🎵 Playing Bakery Vibes...' : '🎵 Play Music';
+  const audio = getBakeryAudio();
+  if (!audio) return;
+
+  if (isAudioPlaying) {
+    audio.pause();
+    isAudioPlaying = false;
+    setMusicButtonState(false);
+    showToast('🔇 Bakery music paused');
+    return;
   }
-  showToast(isAudioPlaying ? '🎶 Playing bakery acoustic music...' : '🔇 Audio paused');
+
+  audio.play()
+    .then(() => {
+      isAudioPlaying = true;
+      setMusicButtonState(true);
+      showToast('🎶 Playing bakery music...');
+    })
+    .catch(() => showToast('Tap the music button to play'));
 }
 
 // Cart Drawer & Checkout
@@ -310,7 +316,6 @@ export function addToCart(id, name, price, img) {
   saveCartToLocal();
   renderCart();
   showToast(`Added <strong>${name}</strong> (₱${price}) to cart! 🥖`);
-  openCart();
 }
 
 export function updateQuantity(id, change) {
@@ -344,7 +349,15 @@ function renderCart() {
   const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
   const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
 
-  if (badge) badge.textContent = totalCount;
+  if (badge) {
+    const prevCount = badge.textContent;
+    badge.textContent = totalCount;
+    if (prevCount !== String(totalCount)) {
+      badge.classList.remove('pop');
+      void badge.offsetWidth;
+      badge.classList.add('pop');
+    }
+  }
   if (subtotalEl) subtotalEl.textContent = `₱${subtotal.toFixed(2)}`;
   if (totalEl) totalEl.textContent = `₱${subtotal.toFixed(2)}`;
 
@@ -826,7 +839,6 @@ window.renderWhiteShowcase = renderWhiteShowcase;
 window.setWhiteShowcaseItem = setWhiteShowcaseItem;
 window.nextWhiteShowcaseItem = nextWhiteShowcaseItem;
 window.prevWhiteShowcaseItem = prevWhiteShowcaseItem;
-window.setHeroBackground = setHeroBackground;
 window.toggleAudio = toggleAudio;
 window.cancelCustomerOrder = cancelCustomerOrder;
 window.openTrackerModal = openTrackerModal;

@@ -108,46 +108,42 @@
   </header>
 
   <main>
-    <!-- SECTION 1: HERO SECTION WITH SMOOTH 5-SECOND FADE BACKGROUND -->
+    <!-- SECTION 1: HERO SECTION -->
     <section class="hero" id="home">
-      <!-- Dual Layer Background Crossfade Layers -->
-      <div id="hero-bg-layer-1" class="hero-bg-layer active" style="background-image: url('muffins.jpg');"></div>
-      <div id="hero-bg-layer-2" class="hero-bg-layer" style="background-image: url('chocoloaf.jpg');"></div>
+      <div id="hero-bg-layer-1" class="hero-bg-layer active" style="background-image: url('hero-bakery.jpg');"></div>
       <div class="hero-overlay-backdrop"></div>
+
+      <!-- Creative Floating Music Button -->
+      <button id="music-toggle-btn" class="bakery-music-btn" onclick="toggleAudio()" aria-label="Toggle bakery music">
+        <span class="music-btn-glow"></span>
+        <span class="music-btn-ring"></span>
+        <span class="music-btn-disc">
+          <i class="fa-solid fa-music music-icon-play"></i>
+          <i class="fa-solid fa-pause music-icon-pause"></i>
+        </span>
+        <span class="music-btn-waves" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="music-btn-label">Bakery Vibes</span>
+        <span class="music-note note-1">♪</span>
+        <span class="music-note note-2">♫</span>
+        <span class="music-note note-3">♪</span>
+      </button>
+      <audio id="bakery-audio" loop preload="auto">
+        <source src="bakery-music.mp4" type="audio/mp4">
+      </audio>
       
       <div class="hero-container">
-        <!-- Retro Tech Badges -->
-        <div class="tech-badge-overlay">
-          <div class="tech-tag-pill">
-            <i class="fa-solid fa-terminal" style="color: var(--color-green-light);"></i>
-            <span>SYSTEM_READY // BAKERY_01</span>
-            <span style="background: rgba(46,125,50,0.35); color: var(--color-white); padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 700;">START ✏️</span>
-          </div>
-
-          <div class="tech-tag-pill tech-tag-pink">
-            <i class="fa-solid fa-shield-halved"></i>
-            <span>PORTAL_ONLINE // ACTIVE</span>
-            <span style="background: rgba(236,72,153,0.25); color: #F472B6; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 700;">ONLINE 🛍️</span>
-          </div>
-        </div>
-
-        <!-- Main Title & Subtitle -->
+        <span class="hero-eyebrow"><i class="fa-solid fa-wheat-awn"></i> Artisan Bakery Since 2020</span>
         <h1 class="hero-main-title">Dough Re Mi Bakery</h1>
         <p class="hero-subtitle">
           Welcome to Dough Re Mi Bakery. We bake daily with organic grains, natural wild yeast, and passion to deliver the most delicious muffins, banana bread, and premium cookies.
         </p>
 
-        <!-- Category Chip Pills -->
-        <div class="hero-chips-row">
-          <div class="hero-chip active" onclick="setHeroBackground(0)">
-            <i class="fa-solid fa-cookie" style="color: var(--color-green-light);"></i> Cheese Muffin
-          </div>
-          <div class="hero-chip" onclick="setHeroBackground(1)">
-            <i class="fa-solid fa-bread-slice" style="color: var(--color-green-light);"></i> Chocolate Banana Bread
-          </div>
-          <div class="hero-chip" onclick="setHeroBackground(2)">
-            <i class="fa-solid fa-cookie-bite" style="color: var(--color-green-light);"></i> Chocolate Cookies
-          </div>
+        <div class="hero-features">
+          <span class="hero-feature-pill"><i class="fa-solid fa-leaf"></i> Organic Grains</span>
+          <span class="hero-feature-pill"><i class="fa-solid fa-fire-burner"></i> Oven Fresh Daily</span>
+          <span class="hero-feature-pill"><i class="fa-solid fa-heart"></i> Handcrafted</span>
         </div>
 
         <!-- Call to Action Buttons -->
@@ -160,42 +156,115 @@
           </a>
         </div>
 
-        <!-- Hero Footer Tech Tags & Audio Control -->
+        <!-- Hero Footer -->
         <div class="hero-footer-tech">
-          <div class="tech-tag-pill" style="font-size: 0.72rem;">
-            <span>DOUGH RE MI OVEN_FRESH.EXE</span>
-            <span style="color: var(--color-text-muted);">| ICT_BAKERY_DECO.EXE</span>
-          </div>
-
           <div class="scroll-down-indicator">
             <i class="fa-solid fa-chevron-down" style="color: var(--color-green-light);"></i>
             <span>Scroll Down</span>
-          </div>
-
-          <div class="audio-widget-pill" onclick="toggleAudio()">
-            <span id="audio-widget-text">🎵 Play Music</span>
-            <span style="font-size: 0.7rem; color: var(--color-text-muted);">V1.0 // BAKERY_MODE</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: WHITE BACKGROUND SHOWCASE SECTION (3 Items Only) -->
+    <!-- Animated Moving Line Divider -->
+    <div class="moving-lines-divider" aria-hidden="true">
+      <div class="moving-line-row moving-line-row-1">
+        <span class="moving-line-bar"></span>
+        <span class="moving-line-bar"></span>
+      </div>
+      <div class="moving-line-row moving-line-row-2">
+        <span class="moving-line-bar"></span>
+        <span class="moving-line-bar"></span>
+      </div>
+      <div class="moving-line-row moving-line-row-3">
+        <span class="moving-line-bar"></span>
+        <span class="moving-line-bar"></span>
+      </div>
+    </div>
+
+    <!-- SECTION 2: WHY CHOOSE US (Middle) -->
+    <section class="craft-section" id="experience">
+      <div class="craft-section-container">
+        <div class="section-header-center craft-header">
+          <div class="section-tag">
+            <i class="fa-solid fa-star"></i> The Dough Re Mi Difference
+          </div>
+          <h2 class="section-heading-light">Baked With Love, Served With Joy</h2>
+          <p class="section-desc-light">Every pastry tells a story — from our stone-ground flour to the warm oven and your happy first bite.</p>
+        </div>
+
+        <div class="craft-timeline">
+          <div class="craft-timeline-line">
+            <span class="craft-line-track"></span>
+            <span class="craft-line-glow"></span>
+          </div>
+
+          <div class="craft-step">
+            <div class="craft-step-icon"><i class="fa-solid fa-seedling"></i></div>
+            <h3>Organic Ingredients</h3>
+            <p>Premium organic grains and natural wild yeast — no shortcuts, no compromises.</p>
+          </div>
+
+          <div class="craft-step">
+            <div class="craft-step-icon"><i class="fa-solid fa-hands"></i></div>
+            <h3>Hand-Kneaded Daily</h3>
+            <p>Each batch is shaped by hand with care, tradition, and artisanal precision.</p>
+          </div>
+
+          <div class="craft-step">
+            <div class="craft-step-icon"><i class="fa-solid fa-fire-burner"></i></div>
+            <h3>Wood-Fired Oven</h3>
+            <p>Baked in our traditional oven for that perfect golden crust and soft center.</p>
+          </div>
+
+          <div class="craft-step">
+            <div class="craft-step-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <h3>Fresh to You</h3>
+            <p>Order online and enjoy oven-fresh treats with free eco-friendly delivery.</p>
+          </div>
+        </div>
+
+        <div class="craft-stats-row">
+          <div class="craft-stat">
+            <span class="craft-stat-num">500+</span>
+            <span class="craft-stat-label">Happy Customers</span>
+          </div>
+          <div class="craft-stat-divider"></div>
+          <div class="craft-stat">
+            <span class="craft-stat-num">3</span>
+            <span class="craft-stat-label">Signature Items</span>
+          </div>
+          <div class="craft-stat-divider"></div>
+          <div class="craft-stat">
+            <span class="craft-stat-num">6AM</span>
+            <span class="craft-stat-label">Fresh Every Morning</span>
+          </div>
+        </div>
+
+        <div class="craft-cta">
+          <a href="#showcase" class="btn btn-secondary">
+            <i class="fa-solid fa-compass"></i> View Our Pastries
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: WHITE BACKGROUND SHOWCASE (Bottom) -->
     <section class="white-section" id="showcase">
       <div class="white-section-container">
-        <div style="text-align: center; margin-bottom: 35px;">
-          <div class="section-tag" style="background-color: rgba(46, 125, 50, 0.1); color: var(--color-green-primary); border-color: rgba(46, 125, 50, 0.3);">
+        <div class="section-header-center">
+          <div class="section-tag section-tag-light">
             <i class="fa-solid fa-utensils"></i> Signature Bakery Collection
           </div>
-          <h2 style="font-size: 2.5rem; color: #1E130E; font-family: var(--font-heading); margin-bottom: 10px;">Artisanal Bakery Favorites</h2>
-          <p style="color: #6C5F56; max-width: 600px; margin: 0 auto;">Hand-crafted fresh daily with organic flours, natural sourdough yeast, and Belgian dark chocolate.</p>
+          <h2 class="section-heading-dark">Artisanal Bakery Favorites</h2>
+          <p class="section-desc-dark">Hand-crafted fresh daily with organic flours, natural sourdough yeast, and Belgian dark chocolate.</p>
         </div>
 
         <!-- 3-Column Interactive Video-Style Showcase (Exactly 3 Items) -->
         <div class="white-showcase-layout">
           <!-- Left Column: Category Menu (Exactly 3 Items) -->
           <div class="white-menu-left">
-            <h4 style="font-size: 1.25rem; font-family: var(--font-heading); color: #1E130E; margin-bottom: 16px; font-weight: 700;">Menu</h4>
+            <h4 class="white-panel-title">Menu</h4>
             <ul class="white-category-list">
               <li class="white-cat-item active" onclick="setWhiteShowcaseItem(0)">Cheese Muffin</li>
               <li class="white-cat-item" onclick="setWhiteShowcaseItem(1)">Chocolate Loaf</li>
@@ -205,8 +274,8 @@
 
           <!-- Center Column: Featured Dish Display -->
           <div class="white-showcase-center">
-            <h3 id="white-showcase-title" style="font-size: 1.8rem; font-family: var(--font-heading); color: #1E130E; text-transform: uppercase; margin-bottom: 4px;">CHEESE MUFFIN</h3>
-            <div id="white-showcase-price" style="font-size: 1.6rem; font-weight: 800; color: var(--color-green-primary); margin-bottom: 20px;">₱35</div>
+            <h3 id="white-showcase-title" class="white-showcase-name">CHEESE MUFFIN</h3>
+            <div id="white-showcase-price" class="white-showcase-price">₱35</div>
 
             <div class="white-food-circle-frame">
               <img id="white-showcase-img" src="muffins.jpg" alt="Featured Food" class="white-food-circle-img">
@@ -283,6 +352,7 @@
     </div>
   </footer>
 
+  <script src="effects.js"></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>
