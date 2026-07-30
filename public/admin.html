@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dough Re Mi Bakery | Admin Control Panel</title>
-  <meta name="description" content="Restricted Admin Order Control Dashboard for Dough Re Mi Bakery staff. Monitor customer orders, update statuses, and track live order timings.">
+  <meta name="description"
+    content="Restricted Admin Order Control Dashboard for Dough Re Mi Bakery staff. Monitor customer orders, update statuses, and track live order timings.">
   <link rel="stylesheet" href="style.css">
   <!-- FontAwesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
+
 <body>
 
   <!-- Toast Container -->
@@ -44,10 +47,13 @@
     <!-- Login Card (Displayed if not logged in) -->
     <div id="admin-login-card" class="modal-card" style="margin: 40px auto; max-width: 440px;">
       <div style="text-align: center; margin-bottom: 24px;">
-        <i class="fa-solid fa-user-shield" style="font-size: 2.8rem; color: var(--color-green-light); margin-bottom: 12px;"></i>
+        <i class="fa-solid fa-user-shield"
+          style="font-size: 2.8rem; color: var(--color-green-light); margin-bottom: 12px;"></i>
         <h2 style="font-size: 1.6rem;">Admin Access Portal</h2>
-        <p style="font-size: 0.85rem; color: var(--color-text-muted);">Enter Passcode to manage customer orders & store settings.</p>
-        <span style="font-size: 0.78rem; color: var(--color-green-light); font-weight: 700;">(Default Passcode: admin123)</span>
+        <p style="font-size: 0.85rem; color: var(--color-text-muted);">Enter Passcode to manage customer orders & store
+          settings.</p>
+        <span style="font-size: 0.78rem; color: var(--color-green-light); font-weight: 700;">(Default Passcode:
+          HE/ICT)</span>
       </div>
 
       <form id="admin-page-login-form">
@@ -65,13 +71,16 @@
     <!-- Admin Dashboard Section (Displayed once authenticated) -->
     <div id="admin-dashboard-section" style="display: none;">
       <!-- Dashboard Header -->
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 16px;">
+      <div
+        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 16px;">
         <div>
           <h1 style="font-size: 2rem; margin-bottom: 4px;">Dough Re Mi — Admin Order Control</h1>
-          <span style="font-size: 0.85rem; color: var(--color-green-light);"><i class="fa-solid fa-lock"></i> Restricted Staff Access • Real-time Customer Feed</span>
+          <span style="font-size: 0.85rem; color: var(--color-green-light);"><i class="fa-solid fa-lock"></i> Restricted
+            Staff Access • Real-time Customer Feed</span>
         </div>
 
-        <button onclick="clearAllOrders()" class="btn-text-danger" style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); padding: 8px 16px; border-radius: 20px;">
+        <button onclick="clearAllOrders()" class="btn-text-danger"
+          style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); padding: 8px 16px; border-radius: 20px;">
           <i class="fa-solid fa-trash"></i> Clear All Customer Orders
         </button>
       </div>
@@ -131,7 +140,8 @@
 
       <div>
         <h4 style="font-size: 1.1rem; margin-bottom: 16px;">Quick Links</h4>
-        <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; color: #D4C7BF;">
+        <ul
+          style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; color: #D4C7BF;">
           <li><a href="index.html">Home</a></li>
           <li><a href="menu.html">Menu</a></li>
           <li><a href="admin.html">Admin</a></li>
@@ -151,4 +161,5 @@
   <script src="effects.js"></script>
   <script type="module" src="app.js"></script>
 </body>
+
 </html>

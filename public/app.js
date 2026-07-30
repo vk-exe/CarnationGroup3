@@ -5,13 +5,13 @@ import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc
 
 // Firebase Configuration
 const firebaseConfig = {
-    apiKey: "AIzaSyDWabbsb4gFaVdfLwcfSdHhCfPSQtz4h9M",
-    authDomain: "dough-re-mi-bakery-52479.firebaseapp.com",
-    projectId: "dough-re-mi-bakery-52479",
-    storageBucket: "dough-re-mi-bakery-52479.firebasestorage.app",
-    messagingSenderId: "597423016144",
-    appId: "1:597423016144:web:03d92ae6d9893b3a6d36d5",
-    measurementId: "G-BPV8K7MV04"
+  apiKey: "AIzaSyDWabbsb4gFaVdfLwcfSdHhCfPSQtz4h9M",
+  authDomain: "dough-re-mi-bakery-52479.firebaseapp.com",
+  projectId: "dough-re-mi-bakery-52479",
+  storageBucket: "dough-re-mi-bakery-52479.firebasestorage.app",
+  messagingSenderId: "597423016144",
+  appId: "1:597423016144:web:03d92ae6d9893b3a6d36d5",
+  measurementId: "G-BPV8K7MV04"
 };
 
 let app, db;
@@ -70,7 +70,7 @@ function listenToFirestoreOrders() {
       snapshot.forEach(docSnap => {
         const data = docSnap.data();
         const createdMs = data.createdAt ? (data.createdAt.seconds ? data.createdAt.seconds * 1000 : new Date(data.createdAt).getTime()) : Date.now();
-        
+
         let formattedItems = '';
         if (Array.isArray(data.items)) {
           formattedItems = data.items.map(i => `${i.name || i.title || 'Bakery Item'} (x${i.qty || 1})`).join(', ');
@@ -431,8 +431,8 @@ function initOrderForm() {
       const orderId = 'DRM-' + Math.floor(1000 + Math.random() * 9000);
       const createdAt = Date.now();
 
-      const itemsSummary = cart.length > 0 
-        ? cart.map(i => `${i.name} (x${i.qty})`).join(', ') 
+      const itemsSummary = cart.length > 0
+        ? cart.map(i => `${i.name} (x${i.qty})`).join(', ')
         : (notes || 'Gourmet Gooey Chocolate Cookie (x1)');
 
       // Save to Firestore
@@ -645,7 +645,7 @@ function filterMenuGrid(category, query) {
   foodCards.forEach(card => {
     const cardCat = card.getAttribute('data-category');
     const title = card.querySelector('.food-card-title')?.textContent.toLowerCase() || '';
-    
+
     const matchesCategory = (category === 'all' || cardCat === category);
     const matchesQuery = (q === '' || title.includes(q));
 
@@ -846,3 +846,30 @@ window.closeTrackerModal = closeTrackerModal;
 window.toggleOrderStatus = toggleOrderStatus;
 window.deleteOrder = deleteOrder;
 window.clearAllOrders = clearAllOrders;
+
+// ============================
+// Responsive Navbar
+// ============================
+
+const menuToggle = document.getElementById("menu-toggle");
+const navMenu = document.getElementById("nav-menu");
+
+if (menuToggle) {
+
+  menuToggle.addEventListener("click", () => {
+
+    navMenu.classList.toggle("active");
+
+  });
+
+}
+
+document.querySelectorAll(".nav-link").forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    navMenu.classList.remove("active");
+
+  });
+
+});
